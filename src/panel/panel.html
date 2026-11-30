@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuk'web Studio</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <canvas id="brandOrb" class="brand-orb" width="24" height="24" aria-hidden="true"></canvas>
+        <span class="brand-name">Nuk'web</span>
+        <span id="statusBadge" class="status-badge">Ready</span>
+      </div>
+
+      <button
+        id="settingsToggleBtn"
+        type="button"
+        class="icon-btn"
+        aria-label="Open settings"
+        title="Folder, quality, format & sound settings"
+      >
+        <svg id="gearIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <svg id="backIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- MAIN STUDIO VIEW -->
+    <main id="mainView" class="view">
+      <section id="idleSection" class="panel-stack">
+        <div class="composer-card">
+          <div class="segmented" role="group" aria-label="Capture source">
+            <span id="segGlider" class="seg-glider" aria-hidden="true"></span>
+            <button type="button" class="seg-btn active" data-mode="tab" id="modeTabBtn" title="Record only the active webpage with zero browser banners">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <path d="M3 9h18"></path>
+              </svg>
+              <span>This Tab</span>
+            </button>
+            <button type="button" class="seg-btn" data-mode="window" id="modeWindowBtn" title="Record the browser window including tabs strip, address bar & search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="18" rx="3"></rect>
+                <path d="M2 8h20M7 3v5M13 3v5"></path>
+              </svg>
+              <span>Tabs &amp; Bar</span>
+            </button>
+            <button type="button" class="seg-btn" data-mode="screen" id="modeScreenBtn" title="Record entire display & system audio">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+              <span>Screen</span>
+            </button>
+          </div>
+
+          <button id="startBtn" type="button" class="primary-action">
+            <span class="primary-sheen" aria-hidden="true"></span>
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="startTitle" class="primary-title">Start Recording</span>
+          </button>
+
+          <p id="startSubtext" class="caption-line">
+            <span id="startSubPrefix">Clean · Alt+Shift+R · </span><span id="activeSpecInline">720p 60fps · 16M · MP4 · iPhone Vivid</span>
+          </p>
+
+          <div class="composer-divider"></div>
+
+          <div class="chip-bar" aria-label="Audio and sound options">
+            <button type="button" class="chip-toggle active" id="siteAudioToggle" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span id="siteAudioLabel">Site Audio</span>
+            </button>
+
+            <button type="button" class="chip-toggle" id="micToggle" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              </svg>
+              <span>Mic</span>
+            </button>
+
+            <div class="click-chip-group">
+              <button type="button" class="chip-toggle active" id="clickFxToggle" aria-pressed="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4l7.07 17 2.51-7.39L21 11.07z"></path>
+                </svg>
+                <span>Click FX</span>
+              </button>
+              <button type="button" id="previewClickBtn" class="chip-test-btn" title="Preview mouse click sound FX">
+                Test
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <span class="summary-label">Audio mix</span>
+            <span id="audioMixSummary" class="summary-value">Site Audio + Click FX</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Quality &amp; Format</span>
+            <span id="outputSummary" class="summary-value">MP4 (H.264 + AAC) · 720p 60fps</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Save folder</span>
+            <button type="button" id="quickFolderLink" class="summary-link">Downloads (Change)</button>
+          </div>
+        </div>
+
+        <aside id="specimenCard" class="specimen-card" aria-label="Encoder signal telemetry">
+          <div class="specimen-top">
+            <span class="mono-tag">SPECIMEN // SYS.01</span>
+            <span class="slash-band" aria-hidden="true"></span>
+            <span id="specimenCapTag" class="specimen-pill">60 HZ</span>
+          </div>
+          <div class="specimen-body">
+            <canvas id="halftoneCanvas" class="halftone-canvas" width="112" height="46" aria-hidden="true"></canvas>
+            <div class="specimen-telemetry">
+              <div class="telemetry-row">
+                <span class="mono-k">SIGNAL</span>
+                <span id="telemetrySignal" class="mono-v">AVC1 · 16M VBR</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="mono-k">COLOR</span>
+                <span id="telemetryColor" class="mono-v">BT.709 VIVID</span>
+              </div>
+              <div class="cadence-strip" aria-hidden="true">
+                <div class="cadence-ticks">
+                  <i style="--w:8px"></i><i style="--w:3px"></i><i style="--w:11px"></i><i style="--w:4px"></i>
+                  <i style="--w:14px"></i><i style="--w:3px"></i><i style="--w:7px"></i><i style="--w:5px"></i>
+                  <i style="--w:10px"></i><i style="--w:3px"></i>
+                </div>
+                <div class="morse-bar">
+                  <span class="m-dash"></span>
+                  <span class="m-dot active"></span>
+                  <span class="m-dash"></span>
+                  <span class="m-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- LIVE RECORDING PANEL (DOCKED IN BROWSER SIDEBAR) -->
+      <section id="liveSection" class="panel-stack hidden">
+        <div class="composer-card live-card">
+          <div class="live-header">
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="liveModeText">Recording Webpage</span>
+              <span id="liveWave" class="live-wave" aria-hidden="true">
+                <span class="live-wave-bar"></span>
+                <span class="live-wave-bar"></span>
+                <span class="live-wave-bar"></span>
+              </span>
+            </span>
+            <span id="liveFormatChip" class="meta-chip">MP4</span>
+          </div>
+
+          <div class="live-hero">
+            <div class="live-hero-left">
+              <div id="liveTimer" class="live-timer" aria-label="Recording elapsed time">00:00</div>
+              <div class="live-metrics">
+                <span id="liveSize">0 KB</span>
+                <span aria-hidden="true">·</span>
+                <span id="liveClicks">0 clicks</span>
+                <span aria-hidden="true">·</span>
+                <span id="liveQuality">720p 60fps · 16M</span>
+              </div>
+            </div>
+
+            <div class="radar-stage" aria-hidden="true">
+              <div class="radar-glow"></div>
+              <svg id="liveRadar" class="radar-svg" width="84" height="68" viewBox="0 0 84 68" fill="none">
+                <g class="radar-ring-outer">
+                  <circle cx="34" cy="34" r="28" stroke="rgba(255,255,255,0.20)" stroke-width="1" stroke-dasharray="2 4" />
+                </g>
+                <g class="radar-ring-inner">
+                  <circle cx="34" cy="34" r="19" stroke="rgba(255,255,255,0.34)" stroke-width="1.1" stroke-dasharray="6 4" />
+                </g>
+                <circle cx="34" cy="34" r="9" stroke="rgba(239,68,68,0.45)" stroke-width="1" />
+                <circle cx="34" cy="34" r="3" fill="#ef4444" />
+                <path class="radar-leader" d="M44 21 L54 12 L80 12" stroke="rgba(255,255,255,0.42)" stroke-width="1" stroke-linecap="round" />
+                <circle cx="80" cy="12" r="1.5" fill="#eceef2" />
+                <path class="radar-leader" d="M44 47 L54 56 L80 56" stroke="rgba(255,255,255,0.34)" stroke-width="1" stroke-linecap="round" />
+                <circle cx="80" cy="56" r="1.5" fill="#9aa0a6" />
+              </svg>
+              <span class="radar-tag radar-tag-top" id="radarRateTag">60FPS</span>
+              <span class="radar-tag radar-tag-bot">BT709</span>
+            </div>
+          </div>
+
+          <div id="liveAudioChips" class="live-audio-chips"></div>
+
+          <div class="live-actions">
+            <button id="pauseBtn" type="button" class="secondary-btn">Pause</button>
+            <button id="stopBtn" type="button" class="stop-btn">
+              <span class="stop-square" aria-hidden="true"></span>
+              <span>Stop &amp; Save Video</span>
+            </button>
+          </div>
+
+          <p class="shortcut-hint">
+            Or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> anytime to stop
+          </p>
+        </div>
+      </section>
+
+      <!-- PENDING PERMISSION SAVE (WHEN STOPPED VIA HOTKEY FOR CUSTOM FOLDER) -->
+      <div id="pendingSaveBanner" class="notice-banner hidden">
+        <div class="notice-copy">
+          <strong id="pendingSaveTitle">Video ready to save</strong>
+          <span id="pendingSaveMeta"></span>
+        </div>
+        <div class="notice-actions">
+          <button id="confirmCustomSaveBtn" type="button" class="inline-action-btn">Save to Folder</button>
+          <button id="fallbackDownloadsBtn" type="button" class="chip-test-btn">Use Downloads</button>
+        </div>
+      </div>
+
+      <!-- SAVED VIDEO CARD WITH PREVIEW + OPEN FOLDER -->
+      <div id="savedCard" class="saved-card hidden">
+        <div class="saved-top">
+          <span class="saved-badge">
+            <svg class="saved-check-svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path id="savedCheckPath" d="M3.2 8.4L6.4 11.6L12.8 4.8"></path>
+            </svg>
+            <span>Saved</span>
+          </span>
+          <span id="savedLocation" class="saved-location">Downloads</span>
+        </div>
+        <video id="previewPlayer" class="preview-video hidden" controls playsinline></video>
+        <div class="saved-telemetry-bar">
+          <div id="savedMeta" class="saved-meta"></div>
+          <span class="morse-bar small" aria-hidden="true">
+            <span class="m-dash"></span>
+            <span class="m-dot active saved"></span>
+            <span class="m-dot"></span>
+          </span>
+        </div>
+        <div class="saved-actions">
+          <button id="showInFolderBtn" type="button" class="secondary-sm-btn">Show in Folder</button>
+          <button id="saveCopyAsBtn" type="button" class="secondary-sm-btn">Save Copy As...</button>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert">
+        <span id="errorText"></span>
+        <button id="fallbackScreenBtn" type="button" class="inline-action-btn hidden">Use Screen Mode</button>
+      </div>
+    </main>
+
+    <!-- SETTINGS VIEW -->
+    <section id="settingsView" class="view hidden" aria-label="Recording settings">
+      <div class="settings-card">
+        <div class="settings-micro-head">
+          <div class="field-label">Save Folder</div>
+          <span class="mono-tag">CFG // 01</span>
+        </div>
+
+        <div id="customFolderBox" class="folder-box">
+          <div class="folder-status">
+            <span class="field-hint">Current destination:</span>
+            <strong id="folderCurrentLabel" class="folder-name">Downloads folder</strong>
+          </div>
+          <div class="folder-btns">
+            <button type="button" id="chooseCustomFolderBtn" class="secondary-sm-btn">Choose Any Folder...</button>
+            <button type="button" id="resetFolderBtn" class="chip-test-btn hidden">Reset</button>
+          </div>
+        </div>
+
+        <div id="downloadsSubfolderField" class="field">
+          <label for="subfolderInput" class="field-label-sm">Optional subfolder inside Downloads</label>
+          <input
+            id="subfolderInput"
+            type="text"
+            class="text-input"
+            placeholder="Leave empty for root Downloads (e.g. Nukweb)"
+          />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="askWhereToSaveCheck" class="check-native" />
+          <span class="check-visual" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="check-path" d="M3.2 8.4L6.4 11.6L12.8 4.8"></path>
+            </svg>
+          </span>
+          <span>Ask where to save every video (Save As dialog)</span>
+        </label>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-micro-head">
+          <div class="field-label">Encoding Pipeline</div>
+          <span class="mono-tag">CFG // 02</span>
+        </div>
+        <div class="field">
+          <label for="qualitySelect" class="field-label-sm">Video Quality</label>
+          <select id="qualitySelect" class="select-input"></select>
+          <p id="qualityHint" class="field-hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="formatSelect" class="field-label">Video File Type</label>
+          <select id="formatSelect" class="select-input"></select>
+          <p id="formatHint" class="field-hint"></p>
+        </div>
+
+        <div class="field">
+          <label for="colorProfileSelect" class="field-label">Color Calibration</label>
+          <select id="colorProfileSelect" class="select-input"></select>
+          <p id="colorProfileHint" class="field-hint"></p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="field-row">
+          <div>
+            <div class="field-label">Mouse Click Sound FX</div>
+            <p class="field-hint">Balanced acoustic tap on every webpage click</p>
+          </div>
+          <button type="button" id="settingsPreviewClickBtn" class="chip-test-btn">Test FX</button>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="clickStyleSelect" class="field-label-sm">Sound</label>
+            <select id="clickStyleSelect" class="select-input"></select>
+          </div>
+          <div class="field">
+            <label for="clickLevelSelect" class="field-label-sm">Loudness</label>
+            <select id="clickLevelSelect" class="select-input"></select>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="clickLiveMonitorCheck" class="check-native" />
+          <span class="check-visual" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="check-path" d="M3.2 8.4L6.4 11.6L12.8 4.8"></path>
+            </svg>
+          </span>
+          <span>Hear click FX live while recording (auto-off when Mic is on)</span>
+        </label>
+      </div>
+
+      <div class="settings-card">
+        <label class="check-row">
+          <input type="checkbox" id="micCleanCheck" class="check-native" />
+          <span class="check-visual" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="check-path" d="M3.2 8.4L6.4 11.6L12.8 4.8"></path>
+            </svg>
+          </span>
+          <span>Voice clarity filter (reduces room echo &amp; fan noise)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="keepTabAudioCheck" class="check-native" />
+          <span class="check-visual" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="check-path" d="M3.2 8.4L6.4 11.6L12.8 4.8"></path>
+            </svg>
+          </span>
+          <span>Keep hearing website audio while recording</span>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
